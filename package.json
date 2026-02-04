@@ -1,0 +1,47 @@
+{
+  "name": "@memecoin/trading",
+  "version": "1.0.0",
+  "description": "Trading infrastructure: Market maker, MEV protection, LP management, safeguards",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "start:market-maker": "ts-node src/market_maker/index.ts",
+    "start:lp-manager": "ts-node src/lp_manager/index.ts",
+    "start:safeguards": "ts-node src/safeguards/index.ts",
+    "start:all": "concurrently \"npm run start:market-maker\" \"npm run start:lp-manager\" \"npm run start:safeguards\"",
+    "test": "jest",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.30.1",
+    "@jup-ag/api": "^6.0.0",
+    "@raydium-io/raydium-sdk-v2": "^0.2.32-alpha",
+    "@solana/spl-token": "^0.4.0",
+    "@solana/web3.js": "^1.95.0",
+    "axios": "^1.6.0",
+    "bn.js": "^5.2.1",
+    "bs58": "^5.0.0",
+    "bullmq": "^5.0.0",
+    "decimal.js": "^10.4.3",
+    "dotenv": "^16.3.1",
+    "ioredis": "^5.3.2",
+    "pino": "^8.16.0",
+    "ws": "^8.14.2"
+  },
+  "devDependencies": {
+    "@types/bn.js": "^5.1.5",
+    "@types/jest": "^29.5.8",
+    "@types/node": "^20.9.0",
+    "@types/ws": "^8.5.8",
+    "@typescript-eslint/eslint-plugin": "^8.54.0",
+    "@typescript-eslint/parser": "^8.54.0",
+    "concurrently": "^8.2.2",
+    "eslint": "^8.54.0",
+    "jest": "^29.7.0",
+    "pino-pretty": "^10.2.3",
+    "ts-jest": "^29.1.1",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.2.2"
+  }
+}
